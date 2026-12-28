@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Turnos e Incidentes — Percy Muñoz</title>
+  <meta name="description" content="Sistema de gestión de turnos y registro de incidentes con React, TypeScript, Node.js y AWS, desarrollado como consultor para Intelligent Defence System SpA.">
+
+  <link rel="icon" href="../favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+</head>
+<body>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-logo">percy.muñoz<span class="accent-gamedev">_</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#backend">Backend</a></li>
+        <li><a href="../index.html#jefatura">Jefatura TI</a></li>
+        <li><a href="../index.html#juegos">Juegos</a></li>
+        <li><a href="../index.html#especiales">Especiales</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO DEL PROYECTO ================= -->
+    <section class="project-hero">
+      <div class="container">
+        <a href="../index.html#backend" class="back-link">← Volver al portafolio</a>
+
+        <div class="project-meta">
+          <span class="tag">Backend</span>
+          <span class="tag">Full Stack · Cloud</span>
+          <span class="tag">Intelligent Defence System</span>
+        </div>
+
+        <h1 class="project-title">Gestión de Turnos <span class="accent-backend">e Incidentes</span></h1>
+        <p class="project-subtitle">
+          Sistema que organiza turnos, registra incidentes y mide qué tan efectivas son sus resoluciones. Lo desarrollo como consultor independiente para Intelligent Defence System SpA.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= CUERPO DEL CASO ================= -->
+    <section class="project-body">
+      <div class="container">
+
+        <p class="lead">
+          Registrar un incidente es solo la mitad del trabajo: también hay que saber si se resolvió bien. Este sistema reúne en un mismo lugar los turnos, los incidentes y la <strong>efectividad de cada resolución</strong>.
+        </p>
+
+        <p>
+          El frontend está construido con <strong>TypeScript y React</strong>, y el backend con <strong>Node.js</strong>. Corre sobre <strong>AWS</strong>, con API Gateway y S3, y un pipeline <strong>CI/CD</strong> ejecuta las pruebas y publica cada versión de forma automática.
+        </p>
+
+        <!-- CAPTURAS: dejar los archivos en src/assets/img/gestion-turnos-incidentes/ y descomentar.
+             El header usa automáticamente estas mismas imágenes como fondo.
+        <div class="shot-grid">
+          <a class="shot-link" href="../assets/img/gestion-turnos-incidentes/gestion-turnos-incidentes-01.png" target="_blank" rel="noopener"><img class="project-shot" src="../assets/img/gestion-turnos-incidentes/gestion-turnos-incidentes-01.png" alt="DESCRIPCIÓN" loading="lazy"></a>
+          <a class="shot-link" href="../assets/img/gestion-turnos-incidentes/gestion-turnos-incidentes-02.png" target="_blank" rel="noopener"><img class="project-shot" src="../assets/img/gestion-turnos-incidentes/gestion-turnos-incidentes-02.png" alt="DESCRIPCIÓN" loading="lazy"></a>
+        </div>
+        -->
+
+        <h2>Lo que incluye</h2>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Acceso por perfiles</h3>
+            <p>Inicio de sesión con perfiles de usuario diferenciados.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Actividades y responsables</h3>
+            <p>Cada actividad se asigna a un responsable, y su avance se sigue con fechas e historias de usuario.</p>
+          </div>
+
+          <div class="feature">
+            <h3>API de indicadores</h3>
+            <p>Una API expone los indicadores del sistema para analizarlos en dashboards de Power BI.</p>
+          </div>
+        </div>
+
+        <p>
+          El proyecto comenzó en noviembre de 2026 y <strong>sigue en desarrollo</strong>.
+        </p>
+
+        <!-- ================= FICHA TÉCNICA ================= -->
+        <h2>Stack &amp; tecnologías</h2>
+        <div class="tech-list">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">AWS API Gateway</span>
+          <span class="tag">AWS S3</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Power BI</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>© 2026 Percy Muñoz — Hecho a mano con HTML/CSS puro. Servido desde mi HomeLab.</p>
+  </footer>
+
+  <!-- ================= SCRIPT: animaciones e interacción (compartido) ================= -->
+  <script src="../assets/js/site.js?v=5"></script>
+
+</body>
+</html>

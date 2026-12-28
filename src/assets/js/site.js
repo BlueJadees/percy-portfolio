@@ -111,9 +111,9 @@
   var typed = document.getElementById('typedRole');
   if (typed && !reduced) {
     var ROLES = [
-      'Backend Senior Developer',
+      'Backend Developer Semi Senior',
+      'Jefe de TI',
       'Indie Game Dev',
-      'Líder TI · Full Stack',
       'Santiago, Chile'
     ];
     var ri = 0;
@@ -150,7 +150,7 @@
   var term = document.getElementById('heroTerm');
   if (term) {
     var SCRIPT = [
-      { cmd: 'whoami', out: ['percy.muñoz — backend senior dev · indie game dev'] },
+      { cmd: 'whoami', out: ['percy.muñoz — backend semi senior', 'jefe de ti · indie game dev'] },
       { cmd: 'cat stack.txt', out: ['python · flask · django · sql-server', 'docker · linux · cloudflare · godot 4'] },
       { cmd: 'systemctl status homelab', out: ['● homelab.service — active (running)', '  este sitio se sirve desde mi casa'] }
     ];

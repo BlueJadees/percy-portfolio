@@ -1784,3 +1784,19 @@ kbd {
 
   html { scroll-behavior: auto; }
 }
+
+/* Menú del index: 8 opciones no caben entre 640 y 860px */
+@media (max-width: 860px) {
+  .nav-links { gap: 0.7rem; }
+  .nav-links a { font-size: 0.74rem; }
+}
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+}
+
+/* Enlaces dentro del texto de un caso */
+.project-body p a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

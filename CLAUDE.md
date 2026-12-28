@@ -7,10 +7,13 @@ Leer este archivo antes de tocar cualquier archivo del proyecto.
 
 ## Qué es este proyecto
 
-Portafolio web personal de **Percy Antonio Muñoz Barrera** — Backend Senior Developer e Indie Game Dev basado en Santiago, Chile.
+Portafolio web personal de **Percy Antonio Muñoz Barrera** — Backend Developer Semi Senior, Jefe de TI e Indie Game Dev basado en Santiago, Chile.
+
+> **Orden de identidad (definido por Percy, dic 2026):** 1º Backend Semi Senior · 2º Jefe de TI · 3º Game Dev.
+> Respetarlo en hero, metadatos y orden de secciones. No usar "Senior" a secas.
 
 El sitio cumple dos objetivos simultáneos:
-- Posicionarse como **Desarrollador Backend Senior** ante empresas tecnológicas
+- Posicionarse como **Desarrollador Backend Semi Senior** (y Jefe de TI) ante empresas tecnológicas
 - Establecerse como **creador independiente de videojuegos** ante la comunidad indie
 
 El portafolio es un sitio estático HTML/CSS puro, sin frameworks de frontend.
@@ -30,12 +33,12 @@ VS Code (desarrollo local)
                                                     │
                                                     └── Nginx (sirve archivos estáticos)
                                                               │
-                                                              └── portfolio.tecg8n.xyz
+                                                              └── portafolio.tecg8n.xyz
                                                                     (Cloudflare Tunnel)
 ```
 
 **Repositorio:** `github.com/BlueJadees/percy-portfolio`
-**URL de producción:** `https://portfolio.tecg8n.xyz`
+**URL de producción:** `https://portafolio.tecg8n.xyz`
 **Servidor:** HomeLab personal — Ubuntu Linux, Docker + Portainer
 **Proxy:** Cloudflare Tunnels (ya configurado en el homelab)
 **Redeploy:** manual — pull desde Portainer UI + restart del stack
@@ -69,7 +72,7 @@ percy-portfolio/
 1. Editar archivos en `src/` desde VS Code
 2. Hacer `git add . && git commit -m "descripción"` y `git push`
 3. Entrar a Portainer → stack `percy-portfolio` → **Pull and redeploy** (marca "Re-pull image and redeploy" / rebuild) para que reconstruya la imagen con el contenido nuevo
-4. Verificar en `https://portfolio.tecg8n.xyz`
+4. Verificar en `https://portafolio.tecg8n.xyz`
 
 El sitio es HTML/CSS estático, pero se **hornea dentro de una imagen** (Dockerfile) en lugar
 de montarse por volumen. Motivo: Portainer, al desplegar desde un repositorio, no resuelve de
@@ -112,7 +115,7 @@ EXPOSE 80
 >    todo dentro de la imagen, sin volúmenes.**
 
 > El puerto 8081 es el interno del HomeLab. Cloudflare Tunnel apunta desde
-> `portfolio.tecg8n.xyz` a `localhost:8081` del servidor.
+> `portafolio.tecg8n.xyz` a `localhost:8081` del servidor.
 
 ---
 
@@ -183,6 +186,14 @@ server {
 | **DB Explorer Tool** | Utilidad interna personal (Python) para explorar la BD espejo SQL Server: búsqueda de valores por toda la BD, mapa de tablas/columnas, cruce de 2 campos. **No es card propia** — se menciona como tooling de apoyo dentro de la página de Kuppel. |
 | **Automatización de Cobranza** (Agecob) | Modernización de datos y campañas para cobranza extrajudicial: esquema SQL Server (reemplaza Excel masivo), campañas de correo automatizadas con Selenium/Pandas (correos vía Brevo), scraping del CRM NeoHotel → SharePoint → dashboard Power BI. Carteras de Falabella/Paris. |
 | **Infraestructura HomeLab** | Notebook reciclado → servidor propio: Linux + Docker + Portainer + Cloudflare Tunnels (dominio tecg8n.xyz). Aloja en producción: este portafolio, Satelite, Nexo, Panel IA (ComfyUI, se menciona sin NSFW en el sitio) y Master (Portainer). |
+| **Gestión de Turnos e Incidentes** | Consultoría para Intelligent Defence System SpA (nov 2026–). React + TypeScript, Node.js, AWS (API Gateway, S3), CI/CD, API para Power BI. En desarrollo. |
+| **SaaS de Cobranza** | Producto propio en desarrollo: Django + Amazon SES, campañas de correo para empresas de cobranza. |
+
+### Jefatura TI
+| Proyecto | Descripción corta |
+|---|---|
+| **Gobierno TI y Seguridad** | Jefe de TI de la oficina central de Grupo Campos (ago 2026–). Entra ID, Intune, auditoría de accesos, Ley 21.719. **No publicar** antivirus, control de acceso físico ni brechas concretas. |
+| **Softland en 30 días** | Re-implementación de emergencia del ERP en Comercial Kuppel (Percy trabajó ahí oct 2024–ago 2026). Falta detalle de la contingencia. |
 
 ### Videojuegos Indie
 | Juego | Motor | Estado |

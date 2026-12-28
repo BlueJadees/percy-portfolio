@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
       <a href="../index.html" class="nav-logo">percy.muñoz<span class="accent-gamedev">_</span></a>
       <ul class="nav-links">
         <li><a href="../index.html#backend">Backend</a></li>
+        <li><a href="../index.html#jefatura">Jefatura TI</a></li>
         <li><a href="../index.html#juegos">Juegos</a></li>
         <li><a href="../index.html#especiales">Especiales</a></li>
         <li><a href="../index.html#contacto">Contacto</a></li>
@@ -109,6 +110,31 @@
           </div>
         </div>
 
+        <!-- ================= SEGURIDAD ================= -->
+        <h2>Enfoque Zero Trust</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Cero puertos abiertos</h3>
+            <p>
+              El router no expone nada: los servicios públicos salen únicamente por Cloudflare Tunnels.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Acceso remoto privado</h3>
+            <p>
+              La administración a distancia se hace por Tailscale, fuera de la internet pública.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Continuidad</h3>
+            <p>
+              Los contenedores críticos se reinician solos y los respaldos tienen almacenamiento dedicado.
+            </p>
+          </div>
+        </div>
+
         <!-- ================= PROYECTOS ALOJADOS ================= -->
         <h2>Corriendo ahora en el HomeLab</h2>
         <p>
@@ -125,10 +151,12 @@
         <!-- ================= FICHA TÉCNICA ================= -->
         <h2>Stack &amp; tecnologías</h2>
         <div class="tech-list">
-          <span class="tag">Linux</span>
+          <span class="tag">Ubuntu Server</span>
           <span class="tag">Docker</span>
           <span class="tag">Portainer</span>
           <span class="tag">Cloudflare Tunnels</span>
+          <span class="tag">Tailscale</span>
+          <span class="tag">Zero Trust</span>
           <span class="tag">Nginx</span>
           <span class="tag">Dominio propio (tecg8n.xyz)</span>
           <span class="tag">Hardware reciclado</span>
@@ -145,7 +173,7 @@
   </footer>
 
   <!-- ================= SCRIPT: animaciones e interacción (compartido) ================= -->
-  <script src="../assets/js/site.js?v=4"></script>
+  <script src="../assets/js/site.js?v=5"></script>
 
 </body>
 </html>

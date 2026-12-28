@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
       <a href="../index.html" class="nav-logo">percy.muñoz<span class="accent-gamedev">_</span></a>
       <ul class="nav-links">
         <li><a href="../index.html#backend">Backend</a></li>
+        <li><a href="../index.html#jefatura">Jefatura TI</a></li>
         <li><a href="../index.html#juegos">Juegos</a></li>
         <li><a href="../index.html#especiales">Especiales</a></li>
         <li><a href="../index.html#contacto">Contacto</a></li>
@@ -58,8 +59,8 @@
       <div class="container">
 
         <p class="lead">
-          En Comercial Kuppel SPA operamos con el ERP <strong>Softland</strong> en su versión Cloud.
-          El sistema funciona bien para la operación, pero muestra la información de forma incómoda:
+          Comercial Kuppel SPA operaba con el ERP <strong>Softland</strong> en su versión Cloud.
+          El sistema funcionaba bien para la operación, pero mostraba la información de forma incómoda:
           sus dashboards e informes descargables no bastaban para tomar decisiones ni evaluar la
           situación de la empresa con agilidad.
         </p>
@@ -102,6 +103,12 @@
           trazabilidad de toda la empresa.
         </p>
 
+        <p>
+          La plataforma siguió una <strong>arquitectura SOA</strong> y llegó a cubrir reportería, KPIs,
+          gestión de bodegas y rutas, ventas e inyección directa de datos al ERP. La desarrollé como
+          único profesional de TI de la empresa, cargo que ocupé entre octubre de 2024 y agosto de 2026.
+        </p>
+
         <!-- Capturas del proyecto -->
         <div class="shot-grid">
           <a class="shot-link" href="../assets/img/kuppel/kuppel-01.png" target="_blank" rel="noopener"><img class="project-shot" src="../assets/img/kuppel/kuppel-01.png" alt="Panel principal de Kuppel Management con sus módulos de administración" width="1890" height="857" loading="lazy"></a>
@@ -142,6 +149,23 @@
               una observación manual y constante.
             </p>
           </div>
+
+          <div class="feature">
+            <h3>Control de límite de crédito</h3>
+            <p>
+              Ingeniería inversa del esquema de Softland —movimientos contables y plan de cuentas— para
+              calcular el saldo pendiente de cada cliente y aplicar su límite de crédito en las Notas
+              de Venta.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Saneamiento de datos</h3>
+            <p>
+              Auditoría y limpieza de más de 8.000 registros de productos con Python y Pandas, junto con
+              trazabilidad de ingresos de datos y accesos para auditoría interna.
+            </p>
+          </div>
         </div>
 
         <p>
@@ -160,7 +184,9 @@
         <div class="tech-list">
           <span class="tag">Python</span>
           <span class="tag">Django</span>
+          <span class="tag">Arquitectura SOA</span>
           <span class="tag">MVC · DRY</span>
+          <span class="tag">Pandas</span>
           <span class="tag">SQL Server (BD espejo)</span>
           <span class="tag">PythonAnywhere</span>
           <span class="tag">Backblaze</span>
@@ -180,7 +206,7 @@
   </footer>
 
   <!-- ================= SCRIPT: animaciones e interacción (compartido) ================= -->
-  <script src="../assets/js/site.js?v=4"></script>
+  <script src="../assets/js/site.js?v=5"></script>
 
 </body>
 </html>
