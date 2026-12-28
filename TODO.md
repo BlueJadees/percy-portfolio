@@ -4,8 +4,6 @@ Pendientes de trabajo. Los más recientes arriba.
 
 ## Pendientes activos
 
-- [ ] **Detallar casos nuevos con Percy** — Gestión de Turnos, SaaS de Cobranza, Gobierno TI y
-      Softland en 30 días se escribieron solo con lo que dice el CV (dic 2026).
 - [ ] **Capturas de los casos nuevos** — dejarlas en `src/assets/img/<proyecto>/<proyecto>-01.png`
       y descomentar el bloque CAPTURAS de su página.
 - [ ] **Satelite: resúmenes en Excel** — el CV dice que existen; la página dice que los informes

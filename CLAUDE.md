@@ -181,19 +181,18 @@ server {
 ### Backend & Arquitectura
 | Proyecto | Descripción corta |
 |---|---|
-| **Kuppel Management** | ERP interno Django/SQL Server integrado con Softland Cloud via SOAP. Proyecto principal. |
+| **Kuppel Management** | ERP interno Django/SQL Server integrado con Softland Cloud via SOAP. Proyecto principal. Su página incluye la recuperación de Softland en 30 días (sin página propia, decisión de Percy). |
 | **Automatización Logística** | Selenium scraping de 4 transportistas (El Arriero, TVP, Movituto, Chile Post); consolida Cartas de Porte y estados de entrega en un Excel unificado |
 | **DB Explorer Tool** | Utilidad interna personal (Python) para explorar la BD espejo SQL Server: búsqueda de valores por toda la BD, mapa de tablas/columnas, cruce de 2 campos. **No es card propia** — se menciona como tooling de apoyo dentro de la página de Kuppel. |
 | **Automatización de Cobranza** (Agecob) | Modernización de datos y campañas para cobranza extrajudicial: esquema SQL Server (reemplaza Excel masivo), campañas de correo automatizadas con Selenium/Pandas (correos vía Brevo), scraping del CRM NeoHotel → SharePoint → dashboard Power BI. Carteras de Falabella/Paris. |
 | **Infraestructura HomeLab** | Notebook reciclado → servidor propio: Linux + Docker + Portainer + Cloudflare Tunnels (dominio tecg8n.xyz). Aloja en producción: este portafolio, Satelite, Nexo, Panel IA (ComfyUI, se menciona sin NSFW en el sitio) y Master (Portainer). |
-| **Gestión de Turnos e Incidentes** | Consultoría para Intelligent Defence System SpA (nov 2026–). React + TypeScript, Node.js, AWS (API Gateway, S3), CI/CD, API para Power BI. En desarrollo. |
-| **SaaS de Cobranza** | Producto propio en desarrollo: Django + Amazon SES, campañas de correo para empresas de cobranza. |
+| **Gestión de Turnos e Incidentes** | Consultoría para Intelligent Defence System SpA (nov 2026–). React + TypeScript, Node.js, AWS (API Gateway, S3), CI/CD, API para Power BI. En desarrollo. Sin nombre comercial: es interno (intranet). Incluye asesoría en infraestructura digital. |
+| **FircyTech** | SaaS propio en desarrollo para empresas de cobranza con mailing masivo: se carga la cartera, se envía la campaña y el estado de los envíos se mide con Amazon SES para generar reportería. Django. |
 
 ### Jefatura TI
 | Proyecto | Descripción corta |
 |---|---|
-| **Gobierno TI y Seguridad** | Jefe de TI de la oficina central de Grupo Campos (ago 2026–). Entra ID, Intune, auditoría de accesos, Ley 21.719. **No publicar** antivirus, control de acceso físico ni brechas concretas. |
-| **Softland en 30 días** | Re-implementación de emergencia del ERP en Comercial Kuppel (Percy trabajó ahí oct 2024–ago 2026). Falta detalle de la contingencia. |
+| **Gobierno TI y Seguridad** | Jefe de TI de la oficina central de Grupo Campos (ago 2026–). Trazabilidad de accesos y datos de Softland, Entra ID, Intune, protocolos con Cumplimiento, contratación de proveedor de ciberseguridad y ofimática. **No publicar** antivirus, control de acceso físico ni brechas concretas. |
 
 ### Videojuegos Indie
 | Juego | Motor | Estado |

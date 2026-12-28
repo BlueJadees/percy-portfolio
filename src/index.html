@@ -145,10 +145,10 @@
             "year": "2026",
             "label": "Actual",
             "entries": [
-              { "type": "work", "title": "Consultor y Desarrollador Full Stack", "org": "Intelligent Defence System SpA · Nov–actualidad", "desc": "Consultoría independiente: sistema de gestión de turnos e incidentes con React, TypeScript y Node.js, desplegado en AWS con CI/CD." },
+              { "type": "work", "title": "Consultor y Desarrollador Full Stack", "org": "Intelligent Defence System SpA · Nov–actualidad", "desc": "Consultoría independiente: sistema de gestión de turnos e incidentes con React, TypeScript y Node.js, desplegado en AWS con CI/CD, y asesoría en infraestructura digital." },
               { "type": "work", "title": "Jefe de TI", "org": "Grupo Campos · Ago–actualidad", "desc": "Lidero el área de TI de la oficina central de un holding inmobiliario y logístico con más de 40 sociedades: gobierno de accesos, seguridad de la información y continuidad operativa." },
               { "type": "work", "title": "Cierre de etapa en Kuppel", "org": "Comercial Kuppel SpA · hasta Ago", "desc": "Termino casi dos años como único profesional de TI, con Kuppel Management como principal legado." },
-              { "type": "project", "title": "SaaS de cobranza extrajudicial", "org": "Producto propio · en desarrollo", "desc": "Plataforma en Django para campañas automatizadas de correo, con envío mediante Amazon SES." },
+              { "type": "project", "title": "FircyTech", "org": "Producto propio · en desarrollo", "desc": "SaaS en Django para campañas de cobranza por correo masivo, con seguimiento de envíos en Amazon SES y reportería." },
               { "type": "study", "title": "Egreso de Ingeniería en Informática", "org": "Instituto Profesional de Chile", "desc": "Egresado, en proceso de titulación." }
             ]
           }
@@ -177,16 +177,16 @@
 
           <a class="card" href="proyectos/gestion-turnos-incidentes.html">
             <h3>Gestión de Turnos e Incidentes</h3>
-            <p>Sistema full stack que organiza turnos, registra incidentes y mide la efectividad de cada resolución. Desplegado en AWS con pipeline CI/CD.</p>
+            <p>Sistema full stack que organiza turnos, registra incidentes y mide la efectividad de cada resolución. Desarrollo interno en AWS, junto con asesoría en infraestructura digital.</p>
             <div class="tags">
               <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">AWS</span>
             </div>
             <span class="card-cta">Ver caso completo →</span>
           </a>
 
-          <a class="card" href="proyectos/saas-cobranza.html">
-            <h3>SaaS de Cobranza</h3>
-            <p>Producto propio en desarrollo: plataforma de campañas automatizadas de correo para empresas de cobranza extrajudicial.</p>
+          <a class="card" href="proyectos/fircytech.html">
+            <h3>FircyTech</h3>
+            <p>SaaS propio para empresas de cobranza: carga la cartera, envía campañas masivas de correo y reporta el estado de los envíos.</p>
             <div class="tags">
               <span class="tag">Django</span><span class="tag">Amazon SES</span><span class="tag">En desarrollo</span>
             </div>
@@ -239,18 +239,9 @@
         <div class="cards">
           <a class="card" href="proyectos/gobierno-ti.html">
             <h3>Gobierno TI y Seguridad</h3>
-            <p>Identidades, accesos y seguridad de la información en Grupo Campos, con trazabilidad para la alta gerencia y en línea con la Ley 21.719.</p>
+            <p>Trazabilidad de Softland, gobierno de identidades, protocolos de seguridad y contratación de proveedores en Grupo Campos.</p>
             <div class="tags">
-              <span class="tag">Entra ID</span><span class="tag">Intune</span><span class="tag">Microsoft 365</span><span class="tag">Power Automate</span>
-            </div>
-            <span class="card-cta">Ver caso completo →</span>
-          </a>
-
-          <a class="card" href="proyectos/softland-30-dias.html">
-            <h3>Softland en 30 días</h3>
-            <p>Re-implementación de emergencia del ERP de Comercial Kuppel ante una contingencia crítica, sin pérdida de integridad en los datos financieros.</p>
-            <div class="tags">
-              <span class="tag">Softland ERP</span><span class="tag">Gestión de crisis</span><span class="tag">Continuidad</span>
+              <span class="tag">Entra ID</span><span class="tag">Intune</span><span class="tag">Softland ERP</span><span class="tag">Power Automate</span>
             </div>
             <span class="card-cta">Ver caso completo →</span>
           </a>
@@ -589,14 +580,23 @@
       if (!mount) return;
 
       var USER = 'BlueJadees';
-      var LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-      var MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
-      fetch('https://github-contributions-api.deno.dev/' + USER + '.json')
-        .then(function (r) { return r.json(); })
+      fetch('https://github-contributions-api.jogruber.de/v4/' + USER + '?y=last')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
         .then(function (data) {
-          var weeks = data.contributions; // array de semanas, cada una array de días
-          if (!weeks || !weeks.length) throw new Error('sin datos');
+          var days = data.contributions; // lista plana de días: { date, count, level 0-4 }
+          if (!days || !days.length) throw new Error('sin datos');
+
+          // agrupar en semanas que parten en domingo, como en GitHub
+          var weeks = [[]];
+          days.forEach(function (day) {
+            var dow = new Date(day.date + 'T00:00:00Z').getUTCDay();
+            if (dow === 0 && weeks[weeks.length - 1].length) weeks.push([]);
+            weeks[weeks.length - 1].push(day);
+          });
 
           var grid = document.createElement('div');
           grid.className = 'gh-grid';
@@ -607,9 +607,8 @@
             col.style.animationDelay = (wi * 12) + 'ms';
             week.forEach(function (day) {
               var cell = document.createElement('span');
-              var lvl = LEVEL[day.contributionLevel] != null ? LEVEL[day.contributionLevel] : 0;
-              cell.className = 'gh-cell l' + lvl;
-              cell.title = day.date + ' · ' + day.contributionCount + ' commit' + (day.contributionCount === 1 ? '' : 's');
+              cell.className = 'gh-cell l' + day.level;
+              cell.title = day.date + ' · ' + day.count + (day.count === 1 ? ' contribución' : ' contribuciones');
               col.appendChild(cell);
             });
             grid.appendChild(col);
@@ -618,8 +617,8 @@
           mount.innerHTML = '';
           mount.appendChild(grid);
 
-          if (totalEl && data.totalContributions != null) {
-            totalEl.textContent = data.totalContributions + ' contribuciones en el último año';
+          if (totalEl && data.total && data.total.lastYear != null) {
+            totalEl.textContent = data.total.lastYear + ' contribuciones en el último año';
           }
         })
         .catch(function () {
