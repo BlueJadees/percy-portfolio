@@ -1,0 +1,9 @@
+# Plantilla del stack de producción. El workflow reemplaza aeddcf7abe07fc07c54c96d81b0679ad79d3db78 por el commit
+# publicado y sube el resultado a la rama `deploy`, que es la que lee Portainer.
+services:
+  portfolio:
+    image: ghcr.io/bluejadees/percy-portfolio:aeddcf7abe07fc07c54c96d81b0679ad79d3db78
+    container_name: percy-portfolio
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8081}:80"
