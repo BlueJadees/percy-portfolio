@@ -27,7 +27,7 @@ VS Code (desarrollo local)
     │
     └── push → GitHub (BlueJadees/percy-portfolio)
                     │
-                    └── pull manual → Portainer (HomeLab)
+                    └── Actions → GHCR → Portainer (HomeLab)
                                           │
                                           └── Docker stack (docker-compose.yml)
                                                     │
@@ -41,7 +41,7 @@ VS Code (desarrollo local)
 **URL de producción:** `https://portafolio.tecg8n.xyz`
 **Servidor:** HomeLab personal — Ubuntu Linux, Docker + Portainer
 **Proxy:** Cloudflare Tunnels (ya configurado en el homelab)
-**Redeploy:** manual — pull desde Portainer UI + restart del stack
+**Redeploy:** automático — GitHub Actions + sondeo de Portainer (ver "Ciclo de trabajo")
 
 ---
 
@@ -67,12 +67,24 @@ percy-portfolio/
 
 ---
 
-## Ciclo de trabajo
+## Ciclo de trabajo (CI/CD)
 
-1. Editar archivos en `src/` desde VS Code
-2. Hacer `git add . && git commit -m "descripción"` y `git push`
-3. Entrar a Portainer → stack `percy-portfolio` → **Pull and redeploy** (marca "Re-pull image and redeploy" / rebuild) para que reconstruya la imagen con el contenido nuevo
-4. Verificar en `https://portafolio.tecg8n.xyz`
+1. Editar en `src/`, commit y `git push` a `main`
+2. GitHub Actions (`.github/workflows/deploy.yml`) valida enlaces y JSON (`tools/check-site.py`),
+   construye la imagen, la prueba en un contenedor real y la publica en
+   `ghcr.io/bluejadees/percy-portfolio:<commit>`
+3. El workflow escribe ese tag en la rama `deploy` (solo contiene `docker-compose.yml`)
+4. Portainer sondea la rama `deploy` (GitOps → Polling) y redespliega solo
+5. Verificar en `https://portafolio.tecg8n.xyz`
+
+Si una prueba falla, no se publica nada y producción sigue con la versión anterior.
+Se usa sondeo y no webhook para no exponer Portainer a internet ni guardar secretos en GitHub.
+Los cambios que solo tocan `.md` o `docs/` no despliegan. No editar la rama `deploy` a mano,
+salvo para volver atrás: `git revert` de su último commit restaura la versión anterior.
+
+**Configuración única en Portainer:** stack → referencia `refs/heads/deploy`, compose path
+`docker-compose.yml`, GitOps updates activado con Polling. El paquete de GHCR debe ser público.
+El `docker-compose.yml` de `main` (con `build: .`) queda como respaldo para desplegar a mano.
 
 El sitio es HTML/CSS estático, pero se **hornea dentro de una imagen** (Dockerfile) en lugar
 de montarse por volumen. Motivo: Portainer, al desplegar desde un repositorio, no resuelve de
