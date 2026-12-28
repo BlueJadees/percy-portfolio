@@ -1,0 +1,87 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cicd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/bluejadees/percy-portfolio
+
+jobs:
+  build:
+    name: Validar, construir y probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validar enlaces y datos
+        run: python3 tools/check-site.py
+
+      - name: Construir imagen
+        run: |
+          docker build --pull \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" .
+
+      - name: Probar el contenedor
+        run: |
+          docker run -d --name web -p 8081:80 "$IMAGE:$GITHUB_SHA"
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8081/
+          docker exec web nginx -t
+          # el contenido servido es el del repo, no la página de fábrica ni el fallback
+          for f in index.html $(cd src && ls proyectos/*.html); do
+            curl -fsS "http://localhost:8081/$f" | cmp - "src/$f"
+          done
+          # el .wasm del juego debe viajar comprimido
+          curl -fsS -H 'Accept-Encoding: gzip' -D - -o /dev/null \
+            http://localhost:8081/assets/games/hunt-the-space-dragon/index.wasm | tee /tmp/h
+          grep -qi '^content-encoding: gzip' /tmp/h
+
+      - name: Publicar imagen
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+
+  release:
+    name: Avisar a Portainer (rama deploy)
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Actualizar la rama deploy
+        run: |
+          sed "s/__TAG__/$GITHUB_SHA/" deploy/docker-compose.yml > /tmp/docker-compose.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin deploy; then
+            git checkout -f -B deploy FETCH_HEAD
+          else
+            git checkout --orphan deploy
+            git rm -rfq .
+          fi
+          cp /tmp/docker-compose.yml docker-compose.yml
+          git add docker-compose.yml
+          git diff --cached --quiet && exit 0
+          git commit -m "Deploy $GITHUB_SHA"
+          git push origin deploy
